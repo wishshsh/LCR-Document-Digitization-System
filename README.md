@@ -1,51 +1,108 @@
-﻿# LCR Document Digitization System
+﻿# \# LCR Document Digitization System
 
-A web application for digitizing Local Civil Registry (LCR) documents using OCR and AI-based classification. Supports Birth Certificates, Death Certificates, Marriage Certificates, and Marriage Licenses.
+# 
 
-## How It Works
+# A web system that digitizes scanned Philippine Local Civil Registry forms. It reads the text, extracts the fields, and lets staff review and correct them before saving. Undergraduate thesis, Tarlac State University, College of Computer Studies.
 
-This project is split across three services:
+# 
 
-- **Frontend** (this repo) - Next.js + TypeScript app for uploading documents, reviewing extracted data, and managing records.
-- **OCR/AI Processing** - A Hugging Face Space handles document scanning, text extraction, and form-type classification.
-- **Database** - Supabase (PostgreSQL) stores processed documents, extracted fields, and document types.
+# \## Folders
 
-## Tech Stack
+# 
 
-- Next.js (App Router, TypeScript)
-- Supabase - database & backend
-- Hugging Face Space - OCR/document classification API
+# | Folder | What it is |
 
-## Getting Started
+# |---|---|
 
-### 1. Install dependencies
+# | `frontend/` | The website (Next.js, TypeScript) |
 
-npm install
+# | `backend/` | The OCR and extraction API (Python, Flask) |
 
-### 2. Set up environment variables
+# 
 
-Copy .env.example to .env.local and fill in your own values.
+# \## How it works
 
-Required variables:
-- NEXT_PUBLIC_SUPABASE_URL - Your Supabase project URL
-- NEXT_PUBLIC_SUPABASE_ANON_KEY - Your Supabase anon/public API key
-- NEXT_PUBLIC_HF_API_URL - URL of the Hugging Face OCR Space
+# 
 
-### 3. Run the development server
+# 1\. Scan the registry form
 
-npm run dev
+# 2\. Recognize the text (CRNN-CTC)
 
-Open http://localhost:3000 to view the app.
+# 3\. Extract the fields (NER and form classification)
 
-## Supported Document Types
+# 4\. Staff review, correct, and save to the database (Supabase)
 
-| Code | Type |
-|---|---|
-| 1A | Birth Certificate |
-| 2A | Death Certificate |
-| 3A | Marriage Certificate |
-| 90 | Marriage License |
+# 
 
-## Deployment
+# \## Supported forms
 
-This project is deployed on Vercel. Pushes to main automatically trigger a new production deployment.
+# 
+
+# | Form | Document |
+
+# |---|---|
+
+# | 1A (from Form 102) | Birth certificate |
+
+# | 2A (from Form 103) | Death certificate |
+
+# | 3A (from Form 97) | Marriage certificate |
+
+# | 54 (from Form 90) | Marriage license |
+
+# 
+
+# \## Run it locally
+
+# 
+
+# Model files are stored with Git LFS, so run `git lfs install` before cloning.
+
+# 
+
+# \*\*Frontend\*\*
+
+# 
+
+# &#x20;   cd frontend
+
+# &#x20;   npm install
+
+# &#x20;   npm run dev
+
+# 
+
+# Copy `.env.example` to `.env.local` and fill in:
+
+# \- `NEXT\_PUBLIC\_SUPABASE\_URL`
+
+# \- `NEXT\_PUBLIC\_SUPABASE\_ANON\_KEY`
+
+# 
+
+# \*\*Backend\*\*
+
+# 
+
+# &#x20;   cd backend
+
+# &#x20;   pip install -r requirements.txt
+
+# &#x20;   python app.py
+
+# 
+
+# The API runs on port 7860. A Dockerfile is included. On Windows, set `POPPLER\_PATH` in a `.env` file so PDFs can be read.
+
+# 
+
+# \## Deployment
+
+# 
+
+# \- Frontend: Vercel
+
+# \- Backend: Hugging Face Space (Docker)
+
+# \- Database: Supabase
+
